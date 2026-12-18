@@ -36,6 +36,8 @@ def validate(text: str) -> None:
         raise ValueError("entry must be a single line")
     if "\t" in text:
         raise ValueError("entry must not contain tabs")
+    if "  " in text:
+        raise ValueError("entry must use single spaces between words")
     if any(ord(ch) < 0x20 or ord(ch) == 0x7F for ch in text):
         raise ValueError("entry must not contain control characters")
     if len(text) > 200:
